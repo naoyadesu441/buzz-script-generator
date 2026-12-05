@@ -1,61 +1,34 @@
-# cf-pages-starter
+# Buzz Script Generator
 
-Cloudflare Pages (Direct Upload) 向け Next.js 14 テンプレートリポジトリ。
+**[@mugiwara_naoya](https://x.com/mugiwara_naoya)**  
+X: [mugiwara_marketer_naoya (@mugiwara_naoya)](https://x.com/mugiwara_naoya)
 
-## スタック
+A static Next.js app that generates **25, 50, or 100** post ideas for **Threads** or **Instagram**. You paste your own Gemini API key from Google AI Studio; the key and history stay in the browser (`localStorage`). There is no server-side API of our own.
 
-- **Next.js 14** (App Router, static export)
-- **React 18 / TypeScript**
-- **Tailwind CSS**
-- **Node.js 20**
+Live: [buzz-script-generator.pages.dev](https://buzz-script-generator.pages.dev/)
 
-## このテンプレートを使う
+> 日本語の要約: 自分の Gemini API キーをブラウザに入れて、Threads / Instagram 向けの投稿アイデアを 25・50・100 本まとめて作る静的アプリです。キーはサーバーに送りません。
 
-1. GitHub の「Use this template」ボタンから新規リポジトリを作成
-2. ローカルにクローン
-3. 依存関係をインストール:
-   ```bash
-   npm install
-   ```
-4. `.env.local` を作成して環境変数を設定:
-   ```
-   CF_ACCOUNT_ID=your_cloudflare_account_id
-   CF_PROJECT_NAME=your_project_name
-   ```
-5. 開発サーバーを起動:
-   ```bash
-   npm run dev
-   ```
+## What it does
 
-## ビルドとデプロイ
+- Choose an output platform (Threads or Instagram) and one or more reference styles (YouTube, Threads, TikTok, X, Instagram)
+- Enter a theme yourself, or pick a genre and let Gemini suggest themes
+- Generate ideas with a hook, body, and hashtags
+- Save a short history locally, and export ideas as CSV
+- Show a simple daily usage gauge aimed at Gemini’s free-tier style limits
+- Includes privacy and terms pages
+
+The model call is `gemini-2.5-flash` from the browser, with thinking disabled so responses can stay in JSON mode. The project started from a Cloudflare Pages starter template; this repository is the finished client app, deployed with `output: 'export'` and Wrangler Pages direct upload.
+
+## Run locally
 
 ```bash
-# 静的ビルド（out/ に出力）
+npm install
+npm run dev
+```
+
+Build a static export to `out/`:
+
+```bash
 npm run build
-
-# Cloudflare Pages にデプロイ
-npx wrangler pages deploy out/ --project-name=<PROJECT_NAME>
 ```
-
-Claude Code から `/deploy-app` コマンドでもデプロイ可能です。
-
-## ディレクトリ構成
-
-```
-.
-├── src/
-│   └── app/          # App Router
-├── docs/             # プロジェクトドキュメント
-├── .claude/
-│   └── commands/     # Claude Code カスタムコマンド
-├── out/              # ビルド成果物（.gitignore 対象）
-└── public/           # 静的アセット
-```
-
-## 制約事項
-
-`output: 'export'` による静的書き出し固定のため、以下は使用不可:
-- API Routes / Route Handlers
-- Server Actions
-- Middleware
-- Dynamic rendering (SSR/ISR)
